@@ -1,0 +1,172 @@
+<div class="page-wrapper">
+
+  <!-- ── TOP BAR ── -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div class="topbar__dot"></div>
+      <div>
+        <p class="topbar__date">{{ todayLabel }}</p>
+        <h1 class="topbar__title">Create To-Do List</h1>
+      </div>
+    </div>
+    <div class="topbar__actions">
+      <span class="topbar__user">{{ userEmail }}</span>
+      <button class="btn-outline" (click)="signOut()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- ── STATS ── -->
+  <section class="stats-row">
+    <app-stat-card [value]="totalCount"   label="Total"></app-stat-card>
+    <app-stat-card [value]="activeCount"  label="Active"></app-stat-card>
+    <app-stat-card [value]="doneCount"    label="Done"    type="done"></app-stat-card>
+    <app-stat-card [value]="overdueCount" label="Overdue" type="overdue"></app-stat-card>
+  </section>
+
+  <!-- ── ADD / EDIT FORM ── -->
+  <section class="form-card">
+    <div class="form-row">
+
+      <div class="form-field form-field--task">
+        <label>Task</label>
+        <input type="text" [(ngModel)]="taskName" name="taskName"
+               placeholder="Task description" />
+      </div>
+
+      <div class="form-field">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="taskDate" name="taskDate" />
+      </div>
+
+      <div class="form-field">
+        <label>Priority</label>
+        <select [(ngModel)]="taskPriority" name="taskPriority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="form-field form-field--url">
+        <label>Image URL</label>
+        <input type="text" [(ngModel)]="taskImageUrl" name="taskImageUrl"
+               (ngModelChange)="updatePreview($event)"
+               placeholder="data:image/jpeg;base64,..." />
+      </div>
+
+      <div class="form-field form-field--btn">
+        <label>&nbsp;</label>
+        <button class="btn-primary" (click)="addOrUpdateTask()">
+          {{ editingTask ? 'Update' : 'Add' }}
+        </button>
+      </div>
+
+    </div>
+
+    <!-- cancel edit -->
+    <div *ngIf="editingTask" class="form-edit-hint">
+      Editing: <strong>{{ editingTask.task }}</strong>
+      <button class="btn-cancel-edit" (click)="cancelEdit()">✕ Cancel</button>
+    </div>
+
+    <!-- image preview -->
+    <div class="img-preview" *ngIf="previewUrl">
+      <img [src]="previewUrl" alt="preview" (error)="previewUrl=''" />
+      <span class="img-preview__lbl">Image preview</span>
+    </div>
+  </section>
+
+  <!-- loading bar -->
+  <div class="loadbar" *ngIf="todoService.loading">
+    <div class="loadbar__fill"></div>
+  </div>
+
+  <!-- error banner -->
+  <div class="error-banner" *ngIf="todoService.errorMsg">
+    <span>⚠ {{ todoService.errorMsg }}</span>
+    <button (click)="todoService.errorMsg = ''">✕</button>
+  </div>
+
+  <!-- ── TASK LIST ── -->
+  <section class="list-section">
+
+    <!-- controls -->
+    <div class="list-controls">
+      <div class="list-controls__left">
+        <h2 class="list-title">To do</h2>
+        <input class="search-input" type="text"
+               [(ngModel)]="search" name="search"
+               placeholder="Search tasks" />
+      </div>
+      <div class="list-controls__right">
+        <div class="filter-tabs">
+          <button [class.on]="filter==='all'"    (click)="filter='all'">All <span>{{ totalCount }}</span></button>
+          <button [class.on]="filter==='active'" (click)="filter='active'">Active <span>{{ activeCount }}</span></button>
+          <button [class.on]="filter==='done'"   (click)="filter='done'">Done <span>{{ doneCount }}</span></button>
+        </div>
+        <select class="sort-select" [(ngModel)]="sort" name="sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="date">By date</option>
+          <option value="priority">By priority</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- empty state -->
+    <div class="list-empty" *ngIf="filteredTodos.length === 0">
+      <p>No tasks here. Add one above ↑</p>
+    </div>
+
+    <!-- task cards -->
+    <div class="task-card"
+         *ngFor="let todo of filteredTodos"
+         [class.task-card--done]="todo.done">
+
+      <!-- checkbox -->
+      <label class="tc-check">
+        <input type="checkbox"
+               [checked]="todo.done"
+               (change)="onToggle(todo)" />
+        <span class="tc-check__box">
+          <svg *ngIf="todo.done" viewBox="0 0 12 10" fill="none">
+            <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </label>
+
+      <!-- thumbnail -->
+      <div class="tc-thumb">
+        <img *ngIf="todo.imageUrl" [src]="todo.imageUrl" [alt]="todo.task"
+             (error)="clearImage(todo)" />
+        <span *ngIf="!todo.imageUrl" class="tc-thumb__icon">◻</span>
+      </div>
+
+      <!-- body -->
+      <div class="tc-body">
+        <div class="tc-body__top">
+          <span class="tc-name" [class.tc-name--done]="todo.done">{{ todo.task }}</span>
+          <div class="tc-meta">
+            <app-badge [variant]="todo.priority" [label]="todo.priority"></app-badge>
+            <app-badge *ngIf="getStatus(todo) === 'overdue'" variant="overdue" label="Overdue"></app-badge>
+          </div>
+        </div>
+        <span class="tc-date">{{ todo.date }} — {{ todo.priority }} priority</span>
+        <app-progress-bar
+          [status]="getStatus(todo)"
+          [priority]="todo.priority"
+          [done]="todo.done">
+        </app-progress-bar>
+      </div>
+
+      <!-- actions -->
+      <div class="tc-actions">
+        <button class="btn-edit"   (click)="editTask(todo)">Edit</button>
+        <button class="btn-delete" (click)="onDelete(todo.id)" aria-label="Delete">✕</button>
+      </div>
+
+    </div><!-- /task-card -->
+
+  </section>
+</div>

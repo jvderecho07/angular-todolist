@@ -1,0 +1,135 @@
+.ssbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  gap: var(--spacing-md);
+}
+
+.ssbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.ssbar__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.ssbar__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ssbar__search-icon {
+  position: absolute;
+  left: var(--spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.ssbar__search-input {
+  padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  background: white;
+  min-width: 200px;
+  transition: all 0.2s ease;
+}
+
+.ssbar__search-input:focus {
+  outline: none;
+  border-color: var(--color-accent-coral);
+  box-shadow: 0 0 0 3px var(--color-accent-coral-light);
+}
+
+.ssbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.ssbar__tabs {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.ssbar__tab {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  background: white;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.ssbar__tab:hover {
+  background: var(--color-bg-secondary);
+}
+
+.ssbar__tab--on {
+  background: var(--color-accent-yellow);
+  border-color: var(--color-accent-yellow-dark);
+  font-weight: 500;
+}
+
+.ssbar__count {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.ssbar__tab--on .ssbar__count {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--color-text-primary);
+}
+
+.ssbar__sort {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ssbar__sort:focus {
+  outline: none;
+  border-color: var(--color-accent-coral);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ssbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+  
+  .ssbar__left,
+  .ssbar__right {
+    justify-content: space-between;
+  }
+  
+  .ssbar__search-input {
+    min-width: 150px;
+  }
+  
+  .ssbar__tabs {
+    flex: 1;
+    justify-content: center;
+  }
+}

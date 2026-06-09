@@ -1,0 +1,21 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  border-radius: 99px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  border: 1.5px solid var(--gray-300);
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.badge--low      { background: var(--gray-50);  border-color: var(--gray-200); color: var(--gray-500); }
+.badge--medium   { background: var(--gray-100); border-color: var(--gray-300); color: var(--gray-700); }
+.badge--high     { background: var(--gray-700); border-color: var(--gray-900); color: var(--white);    }
+.badge--overdue  { background: var(--black);    border-color: var(--black);    color: var(--white);    }
+.badge--present  { background: var(--gray-900); border-color: var(--gray-900); color: var(--white);    }
+.badge--upcoming { background: var(--gray-100); border-color: var(--gray-300); color: var(--gray-700); }

@@ -1,0 +1,67 @@
+<div class="task-form">
+  <h2 class="task-form__heading">
+    {{ editItem ? '✏ Edit Task' : '+ New Task' }}
+  </h2>
+
+  <div class="task-form__grid">
+
+    <div class="task-form__field task-form__field--wide">
+      <label class="task-form__label">Task</label>
+      <input
+        class="task-form__input"
+        type="text"
+        name="task"
+        [(ngModel)]="task"
+        placeholder="What needs to be done?"
+      />
+    </div>
+
+    <div class="task-form__field">
+      <label class="task-form__label">Date</label>
+      <input
+        class="task-form__input"
+        type="date"
+        name="date"
+        [(ngModel)]="date"
+      />
+    </div>
+
+    <div class="task-form__field">
+      <label class="task-form__label">Priority</label>
+      <select class="task-form__select" name="priority" [(ngModel)]="priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <div class="task-form__field task-form__field--wide">
+      <label class="task-form__label">Image URL</label>
+      <input
+        class="task-form__input"
+        type="text"
+        name="imageUrl"
+        [(ngModel)]="imageUrl"
+        (ngModelChange)="onUrlChange($event)"
+        placeholder="Paste an image URL…"
+      />
+    </div>
+
+    <div class="task-form__actions task-form__field--wide">
+      <button class="task-form__btn task-form__btn--primary" (click)="submit()">
+        {{ editItem ? 'Update Task' : 'Add Task' }}
+      </button>
+      <button
+        class="task-form__btn task-form__btn--ghost"
+        *ngIf="editItem"
+        (click)="cancel()"
+      >Cancel</button>
+    </div>
+
+  </div>
+
+  <div class="task-form__preview" *ngIf="imagePreview">
+    <img [src]="imagePreview" alt="Preview" class="task-form__preview-img" />
+    <span class="task-form__preview-label">Image preview</span>
+  </div>
+</div>

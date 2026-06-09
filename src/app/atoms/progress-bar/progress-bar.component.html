@@ -1,0 +1,9 @@
+<div class="pb">
+  <div class="pb__track">
+    <div class="pb__fill"
+         [ngClass]="'pb__fill--' + status"
+         [style.width]="width">
+    </div>
+  </div>
+  <span class="pb__tag" [ngClass]="'pb__tag--' + status">{{ label }}</span>
+</div>

@@ -1,0 +1,50 @@
+<div class="ssbar">
+
+  <div class="ssbar__left">
+    <h2 class="ssbar__title">Tasks</h2>
+    <div class="ssbar__search">
+      <span class="ssbar__search-icon">⌕</span>
+      <input
+        class="ssbar__search-input"
+        type="text"
+        [value]="search"
+        (input)="searchChange.emit($any($event.target).value)"
+        placeholder="Search tasks…"
+      />
+    </div>
+  </div>
+
+  <div class="ssbar__right">
+    <div class="ssbar__tabs">
+      <button
+        class="ssbar__tab"
+        [class.ssbar__tab--on]="filter === 'all'"
+        (click)="filterChange.emit('all')">
+        All <span class="ssbar__count">{{ totalCount }}</span>
+      </button>
+      <button
+        class="ssbar__tab"
+        [class.ssbar__tab--on]="filter === 'active'"
+        (click)="filterChange.emit('active')">
+        Active <span class="ssbar__count">{{ activeCount }}</span>
+      </button>
+      <button
+        class="ssbar__tab"
+        [class.ssbar__tab--on]="filter === 'done'"
+        (click)="filterChange.emit('done')">
+        Done <span class="ssbar__count">{{ doneCount }}</span>
+      </button>
+    </div>
+
+    <select
+      class="ssbar__sort"
+      [value]="sort"
+      (change)="sortChange.emit($any($event.target).value)">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="date">By date</option>
+      <option value="priority">By priority</option>
+    </select>
+  </div>
+
+</div>

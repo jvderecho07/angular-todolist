@@ -1,0 +1,44 @@
+<div class="tc"
+     [ngClass]="'tc--' + status">
+
+  <!-- checkbox -->
+  <label class="tc__check">
+    <input type="checkbox"
+           [checked]="todo.done"
+           (change)="onToggle()"
+           [attr.aria-label]="'Toggle: ' + todo.task" />
+    <span class="tc__checkmark">
+      <svg *ngIf="todo.done" viewBox="0 0 12 10" fill="none">
+        <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </label>
+
+  <!-- thumbnail -->
+  <div class="tc__thumb">
+    <img *ngIf="todo.imageUrl"  [src]="todo.imageUrl" [alt]="todo.task" />
+    <span *ngIf="!todo.imageUrl" class="tc__thumb-icon">&#128196;</span>
+  </div>
+
+  <!-- body -->
+  <div class="tc__body">
+    <div class="tc__top">
+      <span class="tc__name" [class.tc__name--struck]="todo.done">{{ todo.task }}</span>
+      <div class="tc__badges">
+        <app-badge [variant]="todo.priority" [label]="todo.priority"></app-badge>
+        <app-badge *ngIf="status === 'overdue'" variant="overdue" label="Overdue"></app-badge>
+        <app-badge *ngIf="status === 'present'" variant="present" label="Today"></app-badge>
+      </div>
+    </div>
+    <span class="tc__date">&#128197; {{ todo.date }}</span>
+    <app-progress-bar [status]="status" [priority]="todo.priority" [done]="todo.done"></app-progress-bar>
+  </div>
+
+  <!-- actions -->
+  <div class="tc__actions">
+    <button class="tc__btn tc__btn--edit"   (click)="onEdit()"   title="Edit">&#9998;</button>
+    <button class="tc__btn tc__btn--delete" (click)="onDelete()" title="Delete">&#10005;</button>
+  </div>
+
+</div>

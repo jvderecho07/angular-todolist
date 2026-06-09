@@ -1,0 +1,42 @@
+.pb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pb__track {
+  flex: 1;
+  height: 6px;
+  background: var(--gray-100);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.pb__fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* Pending states — different shades of grey */
+.pb__fill--upcoming { background: var(--gray-300); }
+.pb__fill--present  { background: var(--gray-700); }
+.pb__fill--overdue  { background: var(--gray-500); }
+/* Done — solid black */
+.pb__fill--done     { background: var(--black);    }
+
+.pb__tag {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  border-radius: 99px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pb__tag--upcoming { background: var(--gray-100); color: var(--gray-500);  border: 1px solid var(--gray-200); }
+.pb__tag--present  { background: var(--gray-700); color: var(--white);     border: 1px solid var(--gray-700); }
+.pb__tag--overdue  { background: var(--gray-200); color: var(--gray-700);  border: 1px solid var(--gray-300); }
+.pb__tag--done     { background: var(--black);    color: var(--white);     border: 1px solid var(--black);    }
